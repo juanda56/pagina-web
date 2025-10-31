@@ -1,0 +1,176 @@
+/* Paleta inspirada en identidad caucana */
+:root{
+  --amarillo: #F7D26A;
+  --verde:    #2E8B57;
+  --azul:     #2B6EA3;
+  --ocre:     #D9913B;
+  --texto:    #222;
+  --fondo:    #FFFDF8;
+  --card-bg:  #ffffff;
+  --muted:    #6b6b6b;
+}
+
+/* Reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--fondo) 0%, #F9F7F2 100%);
+  color:var(--texto);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+}
+
+/* Contenedor principal */
+h1{
+  font-size:1.6rem;
+  color:var(--verde);
+  margin-bottom:16px;
+  letter-spacing:0.4px;
+}
+
+/* Layout: controles y tabla */
+select, button{
+  font-size:0.95rem;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(34,34,34,0.08);
+  background:var(--card-bg);
+  color:var(--texto);
+  box-shadow: 0 2px 6px rgba(43,110,163,0.06);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+
+/* Agrupar controles */
+body > select, body > button {
+  margin-right:10px;
+  margin-bottom:12px;
+}
+
+button{
+  background: linear-gradient(180deg, var(--amarillo), var(--ocre));
+  border: none;
+  cursor: pointer;
+  font-weight:600;
+  color:#111;
+}
+button:hover{ transform: translateY(-2px); box-shadow: 0 6px 18px rgba(217,145,59,0.16) }
+button:active{ transform: translateY(0) }
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:18px;
+  background:transparent;
+}
+
+/* Encabezado tabla */
+table thead th{
+  text-align:left;
+  font-size:0.95rem;
+  padding:12px 14px;
+  background:linear-gradient(90deg, rgba(46,139,87,0.06), rgba(43,110,163,0.04));
+  color:var(--verde);
+  border-bottom:2px solid rgba(34,34,34,0.04);
+}
+
+/* Filas */
+tbody tr{
+  background:var(--card-bg);
+  border-radius:8px;
+  margin-bottom:8px;
+  box-shadow: 0 2px 8px rgba(43,110,163,0.03);
+}
+tbody tr td{
+  padding:12px 14px;
+  vertical-align:middle;
+  border-bottom:1px solid rgba(34,34,34,0.03);
+  font-size:0.95rem;
+  color:var(--texto);
+}
+
+/* Primera columna (index) */
+tbody tr td:first-child{
+  width:48px;
+  font-weight:700;
+  color:var(--azul);
+}
+
+/* Acciones */
+.actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.actions button{
+  padding:8px 10px;
+  font-size:0.85rem;
+  border-radius:6px;
+  background:#fff;
+  border:1px solid rgba(34,34,34,0.06);
+  box-shadow:none;
+}
+.actions button.edit{ color:var(--azul) }
+.actions button.delete{ color:#c0392b; border-color:rgba(192,57,43,0.08) }
+
+/* Mensajes / estados */
+.empty{
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+  font-style:italic;
+}
+
+/* Responsive: control grouping on narrow screens */
+@media (max-width:900px){
+  body{
+    padding:16px;
+  }
+  h1{ font-size:1.4rem }
+  /* Controles apilados */
+  .controls, body > select, body > button{
+    display:block;
+    width:100%;
+  }
+  body > select, body > button{
+    margin-right:0;
+  }
+  table thead{ display:none }
+  tbody tr{
+    display:block;
+    margin-bottom:12px;
+    padding:12px;
+  }
+  tbody tr td{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:none;
+  }
+  tbody tr td::before{
+    content:attr(data-label);
+    color:var(--muted);
+    font-weight:600;
+    margin-right:8px;
+  }
+  tbody tr td:first-child{
+    display:flex;
+    justify-content:flex-start;
+    gap:12px;
+  }
+}
+
+/* Estética final: bordes suaves y microinteracciones */
+select:focus, button:focus, tbody tr td:focus{
+  outline: 3px solid rgba(46,139,87,0.08);
+  outline-offset:2px;
+}
+
+/* Pequeños ajustes para inputs largos */
+select{ min-width:180px; max-width:320px }
+table{ font-family: inherit }
+
+/* Utilidades */
+.hidden{ display:none !important }
+.small{ font-size:0.85rem; color:var(--muted) }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/delicious-master/crud.css">
+    <title>Document</title>
+</head>
+<body>
+    <h1>crud</h1>
+    <select id="recetas">
+        <option value="">Categorias</option>
+        <option value="excelente">Platos de maíz</option>
+        <option value="bueno">Platos de carne</option>
+        <option value="regular">Platos de frutas</option>
+        <option value="malo">Platos de yuca</option>
+        <option value="malisimo">Platos de platano</option>
+    </select>
+    <select id="cocineros">
+        <option value="">Cocineros</option>
+        <option value="excelente">Platos de maíz</option>
+        <option value="bueno">Platos de carne</option>
+        <option value="regular">Platos de frutas</option>
+        <option value="malo">Platos de yuca</option>
+        <option value="malisimo">Platos de platano</option>
+    </select>
+    <select id="categorias">
+        <option value="">Categorias</option>
+        <option value="excelente">Platos de maíz</option>
+        <option value="bueno">Platos de carne</option>
+        <option value="regular">Platos de frutas</option>
+        <option value="malo">Platos de yuca</option>
+        <option value="malisimo">Platos de platano</option>
+    </select>
+    <button onclick="agregarNombre()">Agregar</button>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Recetas</th>
+                <th>Cocineros</th>
+                <th>Categorías</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="listaNombres"></tbody>
+    </table>
+    <script src="crud.js"></script>
+</body>
+</html>

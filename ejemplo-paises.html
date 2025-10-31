@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas por País - Moliendo Maní</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .country-selector {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f0f7ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+        select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: 2px solid #4CAF50;
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+        }
+        .country-info {
+            display: none;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff9e6;
+            border-radius: 8px;
+            border-left: 5px solid #ffcc00;
+        }
+        .country-flag {
+            max-width: 100px;
+            border: 1px solid #ddd;
+            margin-right: 20px;
+        }
+        .country-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .country-name {
+            font-size: 24px;
+            margin: 0;
+            color: #333;
+        }
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .recipe-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .recipe-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .recipe-content {
+            padding: 15px;
+        }
+        .recipe-title {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .recipe-type {
+            display: inline-block;
+            background: #e0f7fa;
+            color: #00838f;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .nutrition-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .nutrition-info h4 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .ingredients-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .ingredient-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        .no-recipes {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .country-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .country-flag {
+                margin: 0 0 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Explora Recetas por País</h1>
+        <p>Descubre las delicias culinarias de diferentes culturas alrededor del mundo.</p>
+        
+        <div class="country-selector">
+            <h3>Selecciona un país para ver sus recetas típicas</h3>
+            <select id="paisSelector">
+                <option value="">Cargando países...</option>
+            </select>
+        </div>
+        
+        <div id="countryInfo" class="country-info">
+            <div class="country-header">
+                <img id="countryFlag" src="" alt="Bandera" class="country-flag">
+                <div>
+                    <h2 id="countryName" class="country-name"></h2>
+                    <p id="countryDescription">Descubre las delicias culinarias de este hermoso país.</p>
+                </div>
+            </div>
+            
+            <div class="nutrition-info">
+                <h4>Información Nutricional Típica</h4>
+                <p>Calorías diarias promedio: <strong id="avgCalories">-</strong></p>
+                <p>Plato típico: <strong id="typicalDish">-</strong></p>
+                <div>
+                    <p>Ingredientes comunes:</p>
+                    <div id="commonIngredients" class="ingredients-list">
+                        <!-- Los ingredientes se agregarán aquí dinámicamente -->
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Recetas Típicas</h3>
+            <div id="loadingRecipes" class="loading">Cargando recetas...</div>
+            <div id="noRecipes" class="no-recipes" style="display: none;">
+                No hay recetas específicas registradas para este país.
+            </div>
+            <div id="recipesContainer" class="recipes-grid">
+                <!-- Las recetas se cargarán aquí dinámicamente -->
+            </div>
+        </div>
+        
+        <div id="allRecipes" class="recipes-grid" style="display: none; margin-top: 30px;">
+            <h2 style="grid-column: 1 / -1;">Todas las Recetas</h2>
+            <!-- Se mostrarán todas las recetas cuando se seleccione "Todos los países" -->
+        </div>
+    </div>
+
+    <!-- Incluir la API de países -->
+    <script src="js/paises.js"></script>
+    
+    <script>
+        // Datos de ejemplo de recetas (en un caso real, esto vendría de una base de datos)
+        const todasLasRecetas = [
+            {
+                id: 1,
+                nombre: 'Pasta Carbonara',
+                tipo: 'Plato Principal',
+                pais: 'IT',
+                imagen: 'img/bg-img/r1.jpg',
+                descripcion: 'Deliciosa pasta italiana con huevo, queso pecorino, panceta y pimienta negra.'
+            },
+            {
+                id: 2,
+                nombre: 'Tacos al Pastor',
+                tipo: 'Plato Principal',
+                pais: 'MX',
+                imagen: 'img/bg-img/r2.jpg',
+                descripcion: 'Tacos tradicionales mexicanos con carne de cerdo marinada y piña.'
+            },
+            {
+                id: 3,
+                nombre: 'Sushi Maki',
+                tipo: 'Plato Principal',
+                pais: 'JP',
+                imagen: 'img/bg-img/r3.jpg',
+                descripcion: 'Rollos de arroz con pescado crudo y algas nori.'
+            },
+            {
+                id: 4,
+                nombre: 'Paella Valenciana',
+                tipo: 'Plato Principal',
+                pais: 'ES',
+                imagen: 'img/bg-img/r4.jpg',
+                descripcion: 'Arroz con mariscos, pollo y verduras, cocinado en una paellera.'
+            },
+            {
+                id: 5,
+                nombre: 'Tiramisú',
+                tipo: 'Postre',
+                pais: 'IT',
+                imagen: 'img/bg-img/dessert1.jpg',
+                descripcion: 'Postre italiano a base de café, mascarpone y bizcochos de soletilla.'
+            },
+            {
+                id: 6,
+                nombre: 'Chiles en Nogada',
+                tipo: 'Plato Principal',
+                pais: 'MX',
+                imagen: 'img/bg-img/r5.jpg',
+                descripcion: 'Chiles poblanos rellenos de carne y frutas, bañados en salsa de nuez.'
+            },
+            {
+                id: 7,
+                nombre: 'Ramen',
+                tipo: 'Sopa',
+                pais: 'JP',
+                imagen: 'img/bg-img/r6.jpg',
+                descripcion: 'Sopa de fideos japonesa con caldo de cerdo y diversos acompañamientos.'
+            },
+            {
+                id: 8,
+                nombre: 'Tortilla Española',
+                tipo: 'Aperitivo',
+                pais: 'ES',
+                imagen: 'img/bg-img/appetizer1.jpg',
+                descripcion: 'Tortilla de patatas con cebolla, un clásico de la cocina española.'
+            }
+        ];
+
+        // Inicializar el selector de países
+        document.addEventListener('DOMContentLoaded', () => {
+            inicializarSelectorPaises('paisSelector', (pais) => {
+                const countryInfo = document.getElementById('countryInfo');
+                const allRecipesSection = document.getElementById('allRecipes');
+                
+                if (!pais) {
+                    // Mostrar todas las recetas
+                    countryInfo.style.display = 'none';
+                    allRecipesSection.style.display = 'grid';
+                    mostrarTodasLasRecetas();
+                    return;
+                }
+                
+                // Mostrar información del país seleccionado
+                countryInfo.style.display = 'block';
+                allRecipesSection.style.display = 'none';
+                
+                document.getElementById('countryName').textContent = pais.nombre;
+                document.getElementById('countryFlag').src = pais.bandera;
+                document.getElementById('countryFlag').alt = `Bandera de ${pais.nombre}`;
+                
+                // Mostrar información nutricional típica
+                mostrarInformacionNutricional(pais.codigo);
+                
+                // Mostrar recetas típicas del país
+                mostrarRecetasDelPais(pais.codigo);
+            });
+        });
+        
+        // Función para mostrar todas las recetas
+        function mostrarTodasLasRecetas() {
+            const container = document.getElementById('allRecipes');
+            container.innerHTML = '<h2 style="grid-column: 1 / -1;">Todas las Recetas</h2>';
+            
+            // Agrupar recetas por país
+            const recetasPorPais = {};
+            todasLasRecetas.forEach(receta => {
+                if (!recetasPorPais[receta.pais]) {
+                    recetasPorPais[receta.pais] = [];
+                }
+                recetasPorPais[receta.pais].push(receta);
+            });
+            
+            // Mostrar recetas agrupadas por país
+            for (const [codigoPais, recetas] of Object.entries(recetasPorPais)) {
+                const pais = document.createElement('div');
+                pais.style.gridColumn = '1 / -1';
+                pais.style.marginTop = '20px';
+                pais.style.borderBottom = '2px solid #4CAF50';
+                pais.style.paddingBottom = '10px';
+                pais.innerHTML = `<h3>${obtenerNombrePais(codigoPais)}</h3>`;
+                container.appendChild(pais);
+                
+                const grid = document.createElement('div');
+                grid.className = 'recipes-grid';
+                grid.style.gridColumn = '1 / -1';
+                
+                recetas.forEach(receta => {
+                    grid.appendChild(crearTarjetaReceta(receta));
+                });
+                
+                container.appendChild(grid);
+            }
+        }
+        
+        // Función para mostrar información nutricional de un país
+        async function mostrarInformacionNutricional(codigoPais) {
+            try {
+                const infoNutricional = await window.paisesAPI.obtenerInfoNutricional(codigoPais);
+                
+                document.getElementById('avgCalories').textContent = infoNutricional.caloriasPromedio;
+                document.getElementById('typicalDish').textContent = infoNutricional.platoTipico;
+                
+                const ingredientsContainer = document.getElementById('commonIngredients');
+                ingredientsContainer.innerHTML = '';
+                
+                infoNutricional.ingredientesComunes.forEach(ingrediente => {
+                    const tag = document.createElement('span');
+                    tag.className = 'ingredient-tag';
+                    tag.textContent = ingrediente;
+                    ingredientsContainer.appendChild(tag);
+                });
+            } catch (error) {
+                console.error('Error al cargar información nutricional:', error);
+            }
+        }
+        
+        // Función para mostrar recetas de un país específico
+        function mostrarRecetasDelPais(codigoPais) {
+            const container = document.getElementById('recipesContainer');
+            const loadingElement = document.getElementById('loadingRecipes');
+            const noRecipesElement = document.getElementById('noRecipes');
+            
+            // Mostrar indicador de carga
+            container.innerHTML = '';
+            loadingElement.style.display = 'block';
+            noRecipesElement.style.display = 'none';
+            
+            // Simular carga asíncrona
+            setTimeout(() => {
+                // Filtrar recetas por país
+                const recetasDelPais = todasLasRecetas.filter(receta => receta.pais === codigoPais);
+                
+                // Limpiar el contenedor
+                container.innerHTML = '';
+                
+                if (recetasDelPais.length === 0) {
+                    loadingElement.style.display = 'none';
+                    noRecipesElement.style.display = 'block';
+                    return;
+                }
+                
+                // Mostrar las recetas
+                recetasDelPais.forEach(receta => {
+                    container.appendChild(crearTarjetaReceta(receta));
+                });
+                
+                loadingElement.style.display = 'none';
+            }, 800); // Simular tiempo de carga
+        }
+        
+        // Función auxiliar para crear una tarjeta de receta
+        function crearTarjetaReceta(receta) {
+            const card = document.createElement('div');
+            card.className = 'recipe-card';
+            card.innerHTML = `
+                <img src="${receta.imagen}" alt="${receta.nombre}" class="recipe-image">
+                <div class="recipe-content">
+                    <h3 class="recipe-title">${receta.nombre}</h3>
+                    <span class="recipe-type">${receta.tipo}</span>
+                    <p>${receta.descripcion}</p>
+                </div>
+            `;
+            return card;
+        }
+        
+        // Función auxiliar para obtener el nombre de un país por su código
+        function obtenerNombrePais(codigoPais) {
+            const paises = {
+                'IT': 'Italia',
+                'MX': 'México',
+                'JP': 'Japón',
+                'ES': 'España'
+            };
+            return paises[codigoPais] || codigoPais;
+        }
+    </script>
+</body>
+</html>

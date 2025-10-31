@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de Traducción - Moliendo Maní</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .language-selector {
+            margin: 20px 0;
+            text-align: right;
+        }
+        select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .recipe {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .ingredients, .instructions {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+        h1, h2, h3, p, li {
+            margin: 10px 0;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 5px 0;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+            </select>
+        </div>
+
+        <h1 data-translate>Receta de Pasta Carbonara</h1>
+        
+        <div class="recipe">
+            <p data-translate>Una deliciosa receta italiana clásica que te transportará directamente a Roma.</p>
+            
+            <div class="ingredients">
+                <h3 data-translate>Ingredientes</h3>
+                <ul>
+                    <li data-translate>400g de espaguetis</li>
+                    <li data-translate>200g de panceta o guanciale</li>
+                    <li data-translate>4 yemas de huevo</li>
+                    <li data-translate>50g de queso pecorino rallado</li>
+                    <li data-translate>50g de queso parmesano rallado</li>
+                    <li data-translate>Pimienta negra recién molida</li>
+                    <li data-translate>Sal al gusto</li>
+                </ul>
+            </div>
+            
+            <div class="instructions">
+                <h3 data-translate>Instrucciones</h3>
+                <ol>
+                    <li data-translate>Pon a hervir agua con sal en una olla grande.</li>
+                    <li data-translate>Mientras tanto, corta la panceta en trozos pequeños y dórala en una sartén a fuego medio hasta que esté crujiente.</li>
+                    <li data-translate>En un tazón, bate las yemas de huevo con los quesos rallados y un poco de pimienta negra.</li>
+                    <li data-translate>Cocina la pasta al dente según las instrucciones del paquete.</li>
+                    <li data-translate>Escurre la pasta, reservando un poco del agua de cocción.</li>
+                    <li data-translate>Fuera del fuego, mezcla rápidamente la pasta con la panceta y su grasa.</li>
+                    <li data-translate>Añade la mezcla de huevo y queso, revolviendo rápidamente para que el calor de la pasta cocine los huevos sin que se cuajen.</li>
+                    <li data-translate>Si es necesario, añade un poco del agua de cocción reservada para crear una salsa cremosa.</li>
+                    <li data-translate>Sirve inmediatamente con más queso rallado y pimienta negra por encima.</li>
+                </ol>
+            </div>
+            
+            <div class="recipe-meta">
+                <p><strong data-translate>Tiempo de preparación:</strong> <span data-translate>15 minutos</span></p>
+                <p><strong data-translate>Tiempo de cocción:</strong> <span data-translate>15 minutos</span></p>
+                <p><strong data-translate>Porciones:</strong> <span>4</span></p>
+                <p><strong data-translate>Dificultad:</strong> <span data-translate>Media</span></p>
+            </div>
+            
+            <div class="recipe-actions">
+                <button class="btn" id="printBtn" data-translate>Imprimir Receta</button>
+                <button class="btn" id="saveBtn" data-translate>Guardar en Favoritos</button>
+            </div>
+        </div>
+        
+        <div class="translation-controls" style="margin-top: 30px; padding: 15px; background: #f0f0f0; border-radius: 4px;">
+            <h3 data-translate>Prueba la Traducción</h3>
+            <div>
+                <textarea id="textToTranslate" rows="3" style="width: 100%; margin-bottom: 10px;" 
+                    placeholder="Escribe algo para traducir..." data-translate-placeholder="Escribe algo para traducir..."></textarea>
+                <button class="btn" id="translateBtn" data-translate>Traducir</button>
+                <select id="targetLang" style="padding: 8px; margin-left: 10px;">
+                    <option value="en" data-translate>Inglés</option>
+                    <option value="fr" data-translate>Francés</option>
+                    <option value="de" data-translate>Alemán</option>
+                    <option value="it" data-translate>Italiano</option>
+                </select>
+            </div>
+            <div id="translationResult" style="margin-top: 10px; padding: 10px; background: white; border-radius: 4px; min-height: 50px;">
+                <p data-translate>La traducción aparecerá aquí...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incluir la API de traducción -->
+    <script src="js/traduccion.js"></script>
+    
+    <script>
+        // Configurar la API de traducción
+        // En un entorno real, deberías usar tu propia clave de API de Google Cloud
+        // const API_KEY = 'TU_CLAVE_DE_API_AQUI';
+        // window.traductor.setApiKey(API_KEY);
+        
+        // Manejar el cambio de idioma
+        document.getElementById('languageSelect').addEventListener('change', async (e) => {
+            const lang = e.target.value;
+            localStorage.setItem('preferredLanguage', lang);
+            await translatePage(lang);
+        });
+        
+        // Cargar el idioma guardado o detectar el del navegador
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || navigator.language.substring(0, 2);
+            const languageSelect = document.getElementById('languageSelect');
+            
+            if (savedLang) {
+                languageSelect.value = savedLang;
+                if (savedLang !== 'es') {
+                    translatePage(savedLang);
+                }
+            }
+            
+            // Configurar el botón de traducción
+            document.getElementById('translateBtn').addEventListener('click', async () => {
+                const text = document.getElementById('textToTranslate').value;
+                const targetLang = document.getElementById('targetLang').value;
+                
+                if (!text.trim()) {
+                    alert('Por favor, escribe algo para traducir');
+                    return;
+                }
+                
+                try {
+                    const translation = await window.traductor.translateText(text, targetLang);
+                    document.getElementById('translationResult').innerHTML = `
+                        <p><strong>Original:</strong> ${text}</p>
+                        <p><strong>Traducción (${targetLang}):</strong> ${translation}</p>
+                    `;
+                } catch (error) {
+                    console.error('Error al traducir:', error);
+                    document.getElementById('translationResult').innerHTML = 
+                        '<p style="color: red;">Error al traducir el texto. Por favor, inténtalo de nuevo.</p>';
+                }
+            });
+        });
+        
+        // Función para traducir toda la página
+        async function translatePage(targetLang) {
+            // Actualizar el selector de idioma
+            document.getElementById('languageSelect').value = targetLang;
+            
+            // Traducir elementos con el atributo data-translate
+            const elements = document.querySelectorAll('[data-translate]');
+            
+            for (const element of elements) {
+                // No traducir elementos vacíos
+                if (!element.textContent.trim()) continue;
+                
+                // No traducir los placeholders de los textareas
+                if (element.hasAttribute('data-translate-placeholder')) {
+                    const placeholder = element.getAttribute('data-translate-placeholder');
+                    if (placeholder) {
+                        const translatedPlaceholder = await window.traductor.translateText(placeholder, targetLang);
+                        element.setAttribute('placeholder', translatedPlaceholder);
+                    }
+                    continue;
+                }
+                
+                // Traducir el contenido del elemento
+                const originalText = element.textContent.trim();
+                if (originalText) {
+                    const translatedText = await window.traductor.translateText(originalText, targetLang);
+                    element.textContent = translatedText;
+                }
+            }
+            
+            // Actualizar el atributo lang del HTML
+            document.documentElement.lang = targetLang;
+        }
+    </script>
+</body>
+</html>
